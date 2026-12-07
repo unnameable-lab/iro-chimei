@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色地名と水</title>
+<meta name="description" content="青・白・碧の地名が川や海の近くにあるかを、河川と海岸線のデータと重ねて確かめる地図。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header><a class="back" href="../../">← 色地名の地図シリーズ</a><h1>白い町は海辺に多く、青い町は水と関係がない</h1><p class="sub">青・白・碧・蒼・藍・翠の字を含む町と、海岸線・川との距離を測りました。白い輪は水の近くにある町です。</p></header>
+<div class="wrap">
+<div class="fig" id="fig">
+<div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button><button data-j="tokyo">東京</button><button data-j="osaka">大阪</button></div>
+<div class="tip"></div>
+<div class="key"><i style="background:#286ec8"></i>名前のある川<br>白い輪＝水の近くの町（右の切り替えで海／川）</div>
+</div>
+<aside>
+<div><h2>答え</h2><p class="verdict"><b>白は海に寄っています</b>（海岸線から1km以内が1.26倍）。白浜・白砂の「白」でしょう。一方、<b>青と碧・蒼・藍・翠は水と関係がありません</b>。川からはむしろ緑が離れています（丘の上の新しい住宅地でしょう）。</p></div>
+<div><h2>海岸線から1km以内にある町（同じ都道府県の割合からの期待との比）</h2><table><thead><tr><th>字</th><th>町の数</th><th>実際 / 期待</th><th>倍率</th></tr></thead><tbody><tr><td><b>青</b><br><small></small></td><td class='n'>426</td><td class='n'>44.1 / 44.1</td><td class='n '>1.00倍<div class='bar'><span style='left:0;width:50%;background:#8c8c8c'></span></div></td></tr><tr><td><b>白</b><br><small></small></td><td class='n'>648</td><td class='n'>96.9 / 72.6</td><td class='n up'>1.34倍<div class='bar'><span style='left:0;width:67%;background:#2f8a3e'></span></div></td></tr><tr><td><b>碧・蒼・藍・翠</b><br><small></small></td><td class='n'>27</td><td class='n'>3.0 / 2.7</td><td class='n '>1.12倍<div class='bar'><span style='left:0;width:56%;background:#8c8c8c'></span></div></td></tr><tr><td><b>赤</b><br><small></small></td><td class='n'>521</td><td class='n'>58.8 / 53.1</td><td class='n '>1.11倍<div class='bar'><span style='left:0;width:56%;background:#8c8c8c'></span></div></td></tr><tr><td><b>黒</b><br><small></small></td><td class='n'>582</td><td class='n'>65.2 / 68.8</td><td class='n '>0.95倍<div class='bar'><span style='left:0;width:48%;background:#8c8c8c'></span></div></td></tr><tr><td><b>緑</b><br><small></small></td><td class='n'>417</td><td class='n'>52.0 / 42.9</td><td class='n '>1.21倍<div class='bar'><span style='left:0;width:60%;background:#8c8c8c'></span></div></td></tr><tr><td><b>金</b><br><small></small></td><td class='n'>730</td><td class='n'>61.6 / 69.7</td><td class='n '>0.88倍<div class='bar'><span style='left:0;width:44%;background:#8c8c8c'></span></div></td></tr></tbody></table></div>
+<div><h2>名前のある川から300m以内にある町</h2><table><thead><tr><th>字</th><th>町の数</th><th>実際 / 期待</th><th>倍率</th></tr></thead><tbody><tr><td><b>青</b><br><small></small></td><td class='n'>426</td><td class='n'>212.0 / 214.6</td><td class='n '>0.99倍<div class='bar'><span style='left:0;width:50%;background:#8c8c8c'></span></div></td></tr><tr><td><b>白</b><br><small></small></td><td class='n'>648</td><td class='n'>305.0 / 326.7</td><td class='n '>0.93倍<div class='bar'><span style='left:0;width:46%;background:#8c8c8c'></span></div></td></tr><tr><td><b>碧・蒼・藍・翠</b><br><small></small></td><td class='n'>27</td><td class='n'>15.5 / 14.8</td><td class='n '>1.05倍<div class='bar'><span style='left:0;width:52%;background:#8c8c8c'></span></div></td></tr><tr><td><b>赤</b><br><small></small></td><td class='n'>521</td><td class='n'>258.3 / 264.2</td><td class='n '>0.98倍<div class='bar'><span style='left:0;width:49%;background:#8c8c8c'></span></div></td></tr><tr><td><b>黒</b><br><small></small></td><td class='n'>582</td><td class='n'>298.7 / 297.6</td><td class='n '>1.00倍<div class='bar'><span style='left:0;width:50%;background:#8c8c8c'></span></div></td></tr><tr><td><b>緑</b><br><small></small></td><td class='n'>417</td><td class='n'>191.4 / 218.5</td><td class='n dn'>0.88倍<div class='bar'><span style='left:0;width:44%;background:#b23a2a'></span></div></td></tr><tr><td><b>金</b><br><small></small></td><td class='n'>730</td><td class='n'>343.0 / 366.1</td><td class='n '>0.94倍<div class='bar'><span style='left:0;width:47%;background:#8c8c8c'></span></div></td></tr></tbody></table>
+<p class="note">町の数は地名のまとまりの数（同じ名前が続く場合はまとめて1つ）。赤・黒・緑・金は比べるための対照です。倍率の色は偶然の幅（±2標準偏差）を超えたもの。川は国土数値情報の河川のうち名前のあるもの（2008〜2009年頃のデータ）。</p></div>
+<div><h2>表示</h2><div class="chips" id="chips"></div>
+<label class="chk"><input type="radio" name="w" value="c" checked> 白い輪＝海岸線から1km以内</label>
+<label class="chk"><input type="radio" name="w" value="r"> 白い輪＝川から300m以内</label>
+<label class="chk"><input type="checkbox" id="bg" checked> 川を表示</label></div>
+<p class="src">出典：地名：「Geolonia 住所データ」（株式会社Geolonia、CC BY 4.0）。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。「国土数値情報（河川データ、海岸線データ）」（国土交通省）を加工して作成。</p>
+</aside>
+</div>
+<script src="../../assets/engine.js"></script>
+<script>
+{
+const esc=IRO.esc,COLS=IRO.COLS;
+const ORDER=['白','青','碧','蒼','藍','翠','赤','黒','緑','金'];let on=new Set(['白','青','碧','蒼','藍','翠']),w='c';
+const near=p=>w==='c'?p.dc<=1:p.dr<=.3;
+const m=IRO.create({el:document.getElementById('fig'),points:[],bg:{src:'river.png',bounds:IRO.BOUNDS,alpha:.6},radius:()=>3.6,ring:near,dim:p=>!near(p),
+tip:p=>`<b>${esc(p.n)}</b><br>${esc(p.pl)}<br>色の字：${esc(p.c)}<br>海岸線まで：${p.dc.toFixed(1)}km<br>名前のある川まで：${(p.dr*1000).toFixed(0)}m`});
+const f=()=>m.setFilter(p=>on.has(p.c));
+fetch('data.json').then(r=>r.json()).then(d=>{const P=d.map(a=>({n:a[0],pl:a[1],c:a[2],lat:a[3],lon:a[4],dr:a[5],dc:a[6]}));
+ document.getElementById('chips').innerHTML=ORDER.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${on.has(c)}"><i style="background:${COLS[c]}"></i>${c}</button>`).join('');m.setPoints(P);f();});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;on.has(c)?on.delete(c):on.add(c);b.setAttribute('aria-pressed',on.has(c));f()});
+document.querySelectorAll('[name=w]').forEach(r=>r.onchange=e=>{w=e.target.value;m.draw()});
+document.getElementById('bg').onchange=e=>m.setBg(e.target.checked);
+}
+</script>
+</body>
+</html>
