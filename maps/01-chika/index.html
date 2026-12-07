@@ -38,8 +38,8 @@ h1{font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:0;text-wrap:balance;f
 </header>
 
 <style>
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border-top:1px solid var(--line)}
-.fig{position:relative;min-height:72vh;background:#1d2b36;overflow:hidden;touch-action:none;cursor:grab}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border-top:1px solid var(--line);align-items:start}
+.fig{position:sticky;top:0;height:min(80vh,860px);min-height:420px;background:#1d2b36;overflow:hidden;touch-action:none;cursor:grab}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
 .fig.drag{cursor:grabbing}
 .zoom{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px}
@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .legend{position:absolute;right:12px;bottom:12px;background:rgba(18,24,29,.82);color:#e8e6e1;border-radius:10px;padding:10px 12px;font-size:12px}
 .legend svg{display:block}
 .note{position:absolute;left:12px;bottom:10px;color:rgba(255,255,255,.7);font-size:12px}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:62vh}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:64vh}}
 </style>
 <div class="wrap">
 <div class="fig" id="fig">
