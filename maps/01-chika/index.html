@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全国の色地名マップ</title>
+<meta name="claude:search" content="日本全国の、色の字（白・黒・赤・青・緑・金・銀など）を含む町丁目・大字を地図に点で落としたページ。丸の大きさは推定住宅地価で、地価が高いほど大きく、丸の色は地名に含まれる色そのもの。字ごとの絞り込み、地名検索、拡大縮小ができる地名分布図。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 地図帳の一枚。静かで正確、色は地名そのものに語らせる
+   IDEA: 古い地勢図の上に、地名の色を絵の具の点で置いていく
+   PICTURE: 夜の海に浮かぶ列島、その上に色地名の丸が地価の大きさで並ぶ
+   COLOUR and TYPE: 深い海色の地と淡い陸、点の色は地名の色。Zen Kaku Gothic New
+   LAYOUT: 上に結論の見出し、地図が主役、右（狭い画面では下）に操作と詳細 */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#12181d);--ink:light-dark(#1b2126,#e8e6e1);--mute:light-dark(#5d656b,#9aa3a9);--line:light-dark(#d9d5cc,#2a343b);--card:light-dark(#fffdf8,#1a2228);--acc:#c8442c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 0}
+.stats{display:flex;gap:22px;font-size:13px;color:var(--mute)}
+.stats b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+</style>
+<header>
+<div>
+<h1>全国の色地名 5,182か所、丸が大きいほど地価が高い町</h1>
+<p class="sub">町丁目・大字の名前に色の字を含む場所。丸の色は地名の色、大きさは推定住宅地価（2026年地価公示）。</p>
+</div>
+<div class="stats"><div><a href="../../" style="color:inherit">← 地図シリーズ一覧</a></div><div><b id="sN">–</b>表示中</div><div><b id="sP">–</b>表示中の地価中央値</div></div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border-top:1px solid var(--line)}
+.fig{position:relative;min-height:72vh;background:#1d2b36;overflow:hidden;touch-action:none;cursor:grab}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig.drag{cursor:grabbing}
+.zoom{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:0;background:rgba(255,255,255,.92);color:#1b2126;font-size:20px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.jump{position:absolute;left:66px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.jump button{height:44px;padding:0 14px;border-radius:10px;border:0;background:rgba(255,255,255,.92);color:#1b2126;font-size:14px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tip{position:absolute;pointer-events:none;background:rgba(255,253,248,.97);color:#1b2126;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:260px;display:none}
+.tip b{font-size:15px}
+.legend{position:absolute;right:12px;bottom:12px;background:rgba(18,24,29,.82);color:#e8e6e1;border-radius:10px;padding:10px 12px;font-size:12px}
+.legend svg{display:block}
+.note{position:absolute;left:12px;bottom:10px;color:rgba(255,255,255,.7);font-size:12px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:62vh}}
+</style>
+<div class="wrap">
+<div class="fig" id="fig">
+<canvas id="cv"></canvas>
+<div class="zoom"><button id="zi" aria-label="拡大">＋</button><button id="zo" aria-label="縮小">－</button></div>
+<div class="jump"><button data-j="all">全国</button><button data-j="tokyo">東京</button><button data-j="osaka">大阪</button></div>
+<div class="tip" id="tip"></div>
+<div class="legend" id="lg"></div>
+<div class="note" id="load">データを読み込み中…</div>
+</div>
+
+<style>
+aside{padding:18px 18px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+@media(max-width:900px){aside{border-left:0}}
+aside h2{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+.chip span{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=false]{opacity:.38}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.seg{height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.seg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:40px}
+.chk input{width:20px;height:20px}
+input[type=search]{width:100%;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.list{list-style:none;margin:0;padding:0;font-size:14px}
+.list li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.list li:hover{background:var(--card)}
+.list i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+.list small{color:var(--mute);display:block;font-size:12px}
+.list em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.src{font-size:12px;color:var(--mute);line-height:1.6}
+</style>
+<aside>
+<div><h2>字で絞り込む（押すと表示／非表示）</h2><div class="chips" id="chips"></div>
+<div class="row" style="margin-top:8px"><button class="seg" id="allOn">すべて表示</button><button class="seg" id="allOff">すべて消す</button></div></div>
+<div><h2>丸の大きさ</h2><div class="row"><button class="seg" data-m="p" aria-pressed="true">住宅地価</button><button class="seg" data-m="r" aria-pressed="false">市区町村内の中央値比</button></div>
+<label class="chk"><input type="checkbox" id="far"> 地価地点が2kmより遠い町（参考値）も表示</label>
+<label class="chk"><input type="checkbox" id="hint"> 色以外の意味の可能性がある地名を除く</label></div>
+<div><h2>地名を探す</h2><input type="search" id="q" placeholder="例：銀山、赤坂、緑ヶ丘"></div>
+<div><h2 id="lh">地価の高い色地名（表示中の上位12）</h2><ul class="list" id="top"></ul></div>
+<p class="src">出典：地名は「Geolonia 住所データ」（株式会社Geolonia、CC BY 4.0）。「国土数値情報（地価公示データ 2026年、鉄道データ 2024年）」（国土交通省）を加工して作成。地図の輪郭は「地球地図日本」（国土地理院）を加工して作成。地価は住宅地の公示地点のうち近い3地点から距離の重みを付けて推定した値で、公示価格そのものではありません。「色以外の意味」は字の並びによる機械判定で、由来を確かめたものではありません。</p>
+</aside>
+</div>
+
+<script>
+{
+const COLS={白:'#f6f3ec',黒:'#141414',赤:'#d7262e',青:'#2463c4',緑:'#2f9a44',紫:'#7d3fa3',金:'#d9a51c',銀:'#b9bec5',黄:'#f2d400',紅:'#e2245f',朱:'#f0602c',茶:'#7b4a26',藍:'#1f3477',碧:'#21918d',翠:'#45b86f',丹:'#c9462d',灰:'#8c8c8c',紺:'#1d2a57',茜:'#b0263a',蒼:'#4479a0',玄:'#2c2420',橙:'#f08c1c',桃:'#f39cb8'};
+const ORDER=Object.keys(COLS);
+const fig=document.getElementById('fig'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),tip=document.getElementById('tip');
+let D=[],LAND=[],on=new Set(ORDER),mode='p',showFar=false,noHint=false,q='',sel=null;
+const K=Math.cos(36*Math.PI/180);
+let view={cx:137.5,cy:37.6,s:0};// s = px per degree lon
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen=v=>v>=1e4?(v/1e4).toFixed(v>=1e6?0:1)+'万円/㎡':Math.round(v).toLocaleString()+'円/㎡';
+function size(){const r=fig.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return r}
+function fit(b){const r=fig.getBoundingClientRect();view.cx=(b[0]+b[2])/2;view.cy=(b[1]+b[3])/2;view.s=Math.min(r.width/((b[2]-b[0])*K),r.height/(b[3]-b[1]))*0.95;draw()}
+const P=(lo,la,r)=>[r.width/2+(lo-view.cx)*K*view.s,r.height/2-(la-view.cy)*view.s];
+function rad(d){const z=Math.pow(view.s/40,0.35);let v=mode==='p'?Math.sqrt(d[7]/5e4)*1.6:Math.pow(d[8],1.3)*3;return Math.max(1.4,Math.min(v,28))*z}
+function vis(d){if(!on.has(d[3][0]))return false;if(!showFar&&d[9]>2)return false;if(noHint&&d[4])return false;if(q&&!(d[2]+d[1]+d[0]).includes(q))return false;return true}
+let shown=[];
+function draw(){
+ const r=size();ctx.clearRect(0,0,r.width,r.height);
+ ctx.fillStyle='#c2c5bb';ctx.strokeStyle='#8f938a';ctx.lineWidth=.6;
+ for(const poly of LAND){ctx.beginPath();poly.forEach((p,i)=>{const[x,y]=P(p[0],p[1],r);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();ctx.stroke()}
+ shown=[];
+ for(const d of D){if(!vis(d))continue;const[x,y]=P(d[6],d[5],r);if(x<-30||y<-30||x>r.width+30||y>r.height+30)continue;shown.push({d,x,y,rr:rad(d)})}
+ shown.sort((a,b)=>b.rr-a.rr);
+ ctx.globalAlpha=.88;
+ for(const s of shown){ctx.beginPath();ctx.arc(s.x,s.y,s.rr,0,6.2832);ctx.fillStyle=COLS[s.d[3][0]];ctx.fill();ctx.lineWidth=.7;ctx.strokeStyle='rgba(0,0,0,.45)';ctx.stroke()}
+ ctx.globalAlpha=1;
+ if(sel){const[x,y]=P(sel[6],sel[5],r);ctx.beginPath();ctx.arc(x,y,rad(sel)+5,0,6.2832);ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke()}
+ stats();legend();
+}
+function stats(){const all=D.filter(vis);document.getElementById('sN').textContent=all.length.toLocaleString()+'町';
+ const ps=all.map(d=>d[7]).sort((a,b)=>a-b);document.getElementById('sP').textContent=ps.length?yen(ps[ps.length>>1]):'–';
+ const top=all.slice().sort((a,b)=>mode==='p'?b[7]-a[7]:b[8]-a[8]).slice(0,12);
+ document.getElementById('lh').textContent=(mode==='p'?'地価の高い':'市区町村内で地価が高い')+'色地名（表示中の上位12）';
+ const ul=document.getElementById('top');ul.innerHTML=top.map((d,i)=>`<li data-i="${D.indexOf(d)}"><i style="background:${COLS[d[3][0]]}"></i><div>${esc(d[2])}<small>${esc(d[0]+' '+d[1])}</small></div><em>${mode==='p'?yen(d[7]):d[8].toFixed(2)+'倍'}</em></li>`).join('')||'<li><div>該当なし</div></li>';
+}
+function legend(){const z=Math.pow(view.s/40,0.35);const vals=mode==='p'?[3e4,3e5,3e6]:[0.5,1,2];
+ const rs=vals.map(v=>Math.max(1.4,Math.min(mode==='p'?Math.sqrt(v/5e4)*1.6:Math.pow(v,1.3)*3,28))*z);const h=Math.max(...rs)*2+22;let x=8,svg='';
+ vals.forEach((v,i)=>{const rr=rs[i];svg+=`<circle cx="${x+rr}" cy="${h-18-rr}" r="${rr}" fill="none" stroke="#e8e6e1"/><text x="${x+rr}" y="${h-4}" fill="#e8e6e1" font-size="11" text-anchor="middle">${mode==='p'?(v/1e4)+'万':v+'倍'}</text>`;x+=rr*2+18});
+ document.getElementById('lg').innerHTML=`<div>${mode==='p'?'住宅地価（円/㎡）':'市区町村の中央値に対する倍率'}</div><svg width="${x}" height="${h}">${svg}</svg>`}
+function chips(){const cnt={};D.forEach(d=>cnt[d[3][0]]=(cnt[d[3][0]]||0)+1);
+ document.getElementById('chips').innerHTML=ORDER.filter(c=>cnt[c]).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${on.has(c)}"><i style="background:${COLS[c]}"></i>${c}<span>${cnt[c]}</span></button>`).join('')}
+// interaction
+let ptrs=new Map(),last=null,pinch=null;
+fig.addEventListener('pointerdown',e=>{if(e.target!==cv)return;cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);fig.classList.add('drag');last=[e.clientX,e.clientY];if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+fig.addEventListener('pointermove',e=>{
+ if(ptrs.has(e.pointerId)){ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2&&pinch){const[a,b]=[...ptrs.values()];const dd=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,dd/pinch);pinch=dd;return}
+  const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];view.cx-=dx/(K*view.s);view.cy+=dy/view.s;tip.style.display='none';draw();return}
+ hover(e)});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)fig.classList.remove('drag')};
+fig.addEventListener('pointerup',up);fig.addEventListener('pointercancel',up);
+fig.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*0.0015))},{passive:false});
+fig.addEventListener('dblclick',e=>zoomAt(e.clientX,e.clientY,2));
+cv.addEventListener('click',e=>{const h=hit(e);if(h){sel=h.d;draw();showTip(h,e)}});
+function zoomAt(px,py,f){const r=fig.getBoundingClientRect();const x=px-r.left-r.width/2,y=py-r.top-r.height/2;const lo=view.cx+x/(K*view.s),la=view.cy-y/view.s;view.s=Math.min(Math.max(view.s*f,15),40000);view.cx=lo-x/(K*view.s);view.cy=la+y/view.s;draw()}
+function hit(e){const r=fig.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const s of shown){const d=Math.hypot(s.x-x,s.y-y);if(d<=Math.max(s.rr,6)&&d<bd){bd=d;best=s}}return best}
+function hover(e){const h=hit(e);if(!h){tip.style.display='none';return}showTip(h,e)}
+function showTip(h,e){const d=h.d,r=fig.getBoundingClientRect();
+ tip.innerHTML=`<b>${esc(d[2])}</b><br>${esc(d[0]+' '+d[1])}<br>色の字：${esc(d[3])}<br>推定住宅地価：${yen(d[7])}<br>市区町村内の中央値比：${d[8].toFixed(2)}倍${d[9]>2?'（参考値）':''}${d[10]?'<br>近くの同名駅：'+esc(d[10]):''}${d[4]?'<br><span style="color:#8a3a20">'+esc(d[4])+'</span>':''}`;
+ tip.style.display='block';let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+270>r.width)x-=290;if(y+150>r.height)y-=170;tip.style.left=x+'px';tip.style.top=y+'px'}
+document.getElementById('zi').onclick=()=>{const r=fig.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1.8)};
+document.getElementById('zo').onclick=()=>{const r=fig.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1/1.8)};
+const J={all:[127.5,26,146,45.6],tokyo:[139.55,35.55,139.95,35.82],osaka:[135.35,34.55,135.7,34.8]};
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>fit(J[b.dataset.j]));
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;on.has(c)?on.delete(c):on.add(c);b.setAttribute('aria-pressed',on.has(c));draw()});
+document.getElementById('allOn').onclick=()=>{on=new Set(ORDER);chips();draw()};
+document.getElementById('allOff').onclick=()=>{on=new Set();chips();draw()};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.getElementById('far').onchange=e=>{showFar=e.target.checked;draw()};
+document.getElementById('hint').onchange=e=>{noHint=e.target.checked;draw()};
+let qt;document.getElementById('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();draw()},200)};
+document.getElementById('top').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(!li)return;const d=D[+li.dataset.i];sel=d;const w=0.06;fit([d[6]-w,d[5]-w*.7,d[6]+w,d[5]+w*.7])});
+const ro=new ResizeObserver(()=>{if(D.length)draw()});ro.observe(fig);
+Promise.all([fetch('../../assets/land.json').then(r=>r.json()),fetch('data.json').then(r=>r.json())]).then(([l,d])=>{LAND=l;D=d;document.getElementById('load').textContent='ドラッグで移動、ホイールやピンチで拡大。丸に触れると詳細';chips();fit(J.all)}).catch(()=>{document.getElementById('load').textContent='データを読み込めませんでした'});
+}
+</script>
+</body>
+</html>
