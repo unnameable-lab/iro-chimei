@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色地名と地質</title>
+<meta name="description" content="黒・赤・白の地名が、その色の岩の上にあるかを、産総研のシームレス地質図で確かめる地図。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header><a class="back" href="../../">← 色地名の地図シリーズ</a><h1><span style="display:inline-block">黒は黒い片岩、赤は火山岩、白は花崗岩の上に。</span><span style="display:inline-block">青だけは、岩の色ではなかった</span></h1><p class="sub">「黒岩」「赤岩」「白石」のように、岩や崖の色を呼んだ地名があります。色の付く町の下に、その色の岩が本当に多いかを、全国の地質図で確かめました。</p></header>
+<div class="wrap">
+<div class="fig" id="fig">
+<div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button><button data-j="tokyo">東京</button><button data-j="osaka">大阪</button></div>
+<div class="tip"></div>
+<div class="key">丸の中の色＝その町の下の地質（地質図の凡例の色）<br>白い輪＝その字が言い当てた岩（黒→片岩、赤→玄武岩・安山岩、白→花崗岩）</div>
+</div>
+<aside>
+<div><h2>答え</h2><p class="verdict"><b>黒</b>の町は<b>結晶片岩</b>の上に1.9倍。三波川帯などの黒っぽい泥質片岩です。<b>赤</b>は<b>玄武岩・安山岩</b>に1.6倍。黒っぽい火山岩ですが、風化すると赤茶けた土や崖になります。<b>白</b>は<b>花崗岩のなかま</b>に1.4倍。崩れると白い真砂になる岩です。どれも、ほかの色の地名と比べても同じだけ多く、「古い地名は山にある」だけでは説明できません。<b>青</b>は、三波川の「青石」（緑色片岩）を含めて、どの岩にも寄っていませんでした。</p></div>
+<div><h2>色の字と、その下の岩</h2><table><thead><tr><th>字</th><th>岩</th><th>町</th><th>県内の町と比べて</th><th>ほかの色地名と比べて</th></tr></thead><tbody><tr><td><b>黒</b></td><td>結晶片岩</td><td class='n'>22</td><td class='n up'>1.94倍</td><td class='n up'>1.82倍</td></tr><tr><td><b>赤</b></td><td>玄武岩・安山岩</td><td class='n'>42</td><td class='n up'>1.58倍</td><td class='n up'>1.54倍</td></tr><tr><td><b>白</b></td><td>花崗岩のなかま</td><td class='n'>48</td><td class='n up'>1.36倍</td><td class='n up'>1.39倍</td></tr><tr><td><b>赤</b></td><td>石灰岩</td><td class='n'>7</td><td class='n up'>2.02倍</td><td class='n up'>2.97倍</td></tr><tr><td><b>白</b></td><td>チャート</td><td class='n'>6</td><td class='n '>1.83倍</td><td class='n up'>3.49倍</td></tr><tr><td><b>青</b></td><td>結晶片岩</td><td class='n'>4</td><td class='n '>0.91倍</td><td class='n '>0.66倍</td></tr><tr><td><b>白</b></td><td>流紋岩・デイサイト</td><td class='n'>41</td><td class='n '>1.13倍</td><td class='n '>1.07倍</td></tr><tr><td><b>白</b></td><td>石灰岩</td><td class='n'>3</td><td class='n '>1.31倍</td><td class='n '>1.15倍</td></tr><tr><td><b>金</b></td><td>付加体</td><td class='n'>34</td><td class='n '>1.00倍</td><td class='n '>0.86倍</td></tr><tr><td><b>緑</b></td><td>段丘</td><td class='n'>112</td><td class='n up'>1.46倍</td><td class='n up'>1.63倍</td></tr></tbody></table>
+<p class="note">「町」は、同じ名前が続く町をまとめて数えた数。倍率の色は、偶然の幅（±2標準偏差）を超えたもの。赤の石灰岩（約7か所、3倍）は、石灰岩が風化してできる赤い土（テラロッサ）を思わせますが、数が少なく確かではありません。</p></div>
+<div><h2>どの色も平野を避ける</h2><table><thead><tr><th>字</th><th>地名の数</th><th>平野・谷底の堆積物の上</th></tr></thead><tbody><tr><td><b>黒</b></td><td class='n'>579</td><td class='n dn'>0.73倍</td></tr><tr><td><b>赤</b></td><td class='n'>520</td><td class='n dn'>0.76倍</td></tr><tr><td><b>白</b></td><td class='n'>646</td><td class='n dn'>0.79倍</td></tr><tr><td><b>金</b></td><td class='n'>726</td><td class='n '>1.01倍</td></tr><tr><td><b>青</b></td><td class='n'>424</td><td class='n '>0.98倍</td></tr><tr><td><b>緑</b></td><td class='n'>415</td><td class='n dn'>0.84倍</td></tr></tbody></table>
+<p class="note">黒・赤・白は、平野や谷底の堆積物の上が少なく（0.7〜0.8倍）、山の岩の上に多い。だから「山にある」ぶんを差し引くために、ほかの色の地名とも比べています。金・青はほぼ1倍で、地形と関係のない名前が多いことを示します。緑は段丘に1.5倍で、新しい住宅地の名前です（06・07）。</p></div>
+<div><h2>表示</h2><div class="chips" id="chips"></div>
+<label class="chk"><input type="checkbox" id="only"> 字が言い当てた岩の上の町だけ</label></div>
+<p class="note">町の位置は代表点で、その1点の地質を20万分の1の地質図で見ています。比べる相手は全国から無作為に選んだ約2万町（同じ都道府県の割合を期待値に）と、同じ都道府県のほかの色地名。地名の由来は調べていません。</p>
+<p class="src">出典：地名：「Geolonia 住所データ」（株式会社Geolonia、CC BY 4.0）。地質：「20万分の1日本シームレス地質図V2」（産総研地質調査総合センター、CC BY 4.0）のAPIで町の代表点の凡例を取得。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。</p>
+</aside>
+</div>
+<script src="../../assets/engine.js"></script>
+<script>
+{
+const esc=IRO.esc,COLS=IRO.COLS;
+const ORDER=['黒','赤','白','青','金','緑'];let on=new Set(['黒','赤','白']),only=false;
+const HIT={'黒':l=>l.includes('片岩'),'赤':l=>(l.includes('玄武岩')||l.includes('安山岩'))&&!l.includes('付加体'),'白':l=>l.includes('花崗')||l.includes('トーナル')};
+const hit=p=>HIT[p.c]?HIT[p.c](p.l):false;
+const m=IRO.create({el:document.getElementById('fig'),points:[],radius:()=>3.8,ring:hit,
+ color:p=>`rgb(${p.rgb.join(',')})`,
+ tip:p=>`<b>${esc(p.n)}</b><br>${esc(p.pl)}<br>色の字：${esc(p.c)}<br>地質：${esc(p.l)}<br>${esc(p.age)}`});
+const f=()=>m.setFilter(p=>on.has(p.c)&&(!only||hit(p)));
+fetch('data.json').then(r=>r.json()).then(d=>{const P=d.map(a=>({n:a[0],pl:a[1],c:a[2],lat:a[3],lon:a[4],l:a[5],age:a[6],rgb:a[7]}));
+ document.getElementById('chips').innerHTML=ORDER.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${on.has(c)}"><i style="background:${COLS[c]}"></i>${c}</button>`).join('');m.setPoints(P);f();});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;on.has(c)?on.delete(c):on.add(c);b.setAttribute('aria-pressed',on.has(c));f()});
+document.getElementById('only').onchange=e=>{only=e.target.checked;f()};
+}
+</script>
+</body>
+</html>
