@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色地名と草木</title>
+<meta name="description" content="青や緑の地名が草木の多い土地にあるか、1976年と2016年の土地利用で確かめる地図。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header><a class="back" href="../../">← 色地名の地図シリーズ</a><h1><span style="display:inline-block">青は緑ではなかった。</span><span style="display:inline-block">緑の名の町は、緑を失っていた</span></h1><p class="sub">古い日本語の「青」は緑も指すので、青の町は草木の多い土地にあるのではないか。1976年と2016年の1kmメッシュ土地利用と重ねて確かめました。</p></header>
+<div class="wrap">
+<div class="fig" id="fig">
+<div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button><button data-j="tokyo">東京</button><button data-j="osaka">大阪</button></div>
+<div class="tip"></div>
+<div class="key">白い輪＝40年で草木が30ポイント以上減った町<br>丸に触れると1976年と2016年の草木の割合</div>
+</div>
+<aside>
+<div><h2>答え</h2><p class="verdict"><b>青は緑ではありませんでした。</b>青の町の草木の多さは、周りの町とまったく同じです。代わりに見つかったのは<b>緑の皮肉</b>で、緑の名を持つ町は、1976年から2016年の40年で、周りより<b>6ポイント多く緑を失って</b>いました。</p></div>
+<div><h2>草木の割合（田・畑・森林など）を周りの町と比べた差（ポイント）</h2><table><thead><tr><th>字</th><th>地名の数</th><th>1976年の多さ</th><th>40年の減り方</th></tr></thead><tbody><tr><td><b>緑</b>（全）</td><td class='n'>413</td><td class='n dn'>−6.1</td><td class='n dn'>−6.4</td></tr><tr><td><b>緑</b>（新しい町名）</td><td class='n'>189</td><td class='n up'>＋9.3</td><td class='n dn'>−4.1</td></tr><tr><td><b>青</b>（全）</td><td class='n'>415</td><td class='n '>＋0.2</td><td class='n '>−1.6</td></tr><tr><td><b>白</b>（全）</td><td class='n'>617</td><td class='n up'>＋3.1</td><td class='n up'>＋2.5</td></tr><tr><td><b>黒</b>（全）</td><td class='n'>560</td><td class='n up'>＋6.5</td><td class='n up'>＋4.0</td></tr><tr><td><b>赤</b>（全）</td><td class='n'>514</td><td class='n up'>＋5.2</td><td class='n '>＋1.4</td></tr></tbody></table>
+<p class="note">「周り」は同じ都道府県の町（新しい町名どうし、古い大字どうしで比較）。減り方がマイナスなら、周りより多く緑を失ったという意味。緑の「全」の減り方−6.4は標準誤差±1.0で、偶然では説明しにくい大きさです。青は±1前後の誤差の範囲に収まります。</p></div>
+<div><h2>読み方</h2><p class="note" style="color:var(--ink)">新しく付いた緑の町は、1976年の時点では周りの新しい町より緑が多い場所でした（＋9.3）。そこが40年でより速く宅地になりました。緑は、緑がなくなる場所に付けられた名前です。反対に、古い黒・白・赤の大字は山の中にあり、緑を保っています。青の西寄り（地図03）は、植生では説明できませんでした。</p></div>
+<div><h2>表示</h2><div class="chips" id="chips"></div>
+<label class="chk"><input type="checkbox" id="loss"> 40年で草木が30ポイント以上減った町だけ</label></div>
+<p class="note">土地利用は1kmメッシュ単位で、町の中心点が入るメッシュの値です。町の境界とは一致しません。</p>
+<p class="src">出典：地名：「Geolonia 住所データ」（株式会社Geolonia、CC BY 4.0）。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。土地利用：「国土数値情報（土地利用3次メッシュ）」1976年・2016年（国土交通省）を加工して作成。</p>
+</aside>
+</div>
+<script src="../../assets/engine.js"></script>
+<script>
+{
+const esc=IRO.esc,COLS=IRO.COLS;
+const ORDER=['緑','青','翠','碧','蒼','白','黒','赤'];let on=new Set(['緑','青']),loss=false;
+const L=p=>p.v76-p.v16>=30;
+const m=IRO.create({el:document.getElementById('fig'),points:[],radius:()=>3.8,ring:L,dim:p=>!L(p),
+tip:p=>`<b>${esc(p.n)}</b><br>${esc(p.pl)}<br>色の字：${esc(p.c)}（${p.nw?'新しい町名':'古い大字'}）<br>草木の割合：1976年 ${p.v76}% → 2016年 ${p.v16}%`});
+const f=()=>m.setFilter(p=>on.has(p.c)&&(!loss||L(p)));
+fetch('data.json').then(r=>r.json()).then(d=>{const P=d.map(a=>({n:a[0],pl:a[1],c:a[2],lat:a[3],lon:a[4],v76:a[5],v16:a[6],nw:a[7]}));
+ document.getElementById('chips').innerHTML=ORDER.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${on.has(c)}"><i style="background:${COLS[c]}"></i>${c}</button>`).join('');m.setPoints(P);f();});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;on.has(c)?on.delete(c):on.add(c);b.setAttribute('aria-pressed',on.has(c));f()});
+document.getElementById('loss').onchange=e=>{loss=e.target.checked;f()};
+}
+</script>
+</body>
+</html>
