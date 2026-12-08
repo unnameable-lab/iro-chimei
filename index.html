@@ -24,6 +24,17 @@ a.card:hover{transform:translateY(-2px)}
 .card p{margin:0;font-size:15px;color:var(--mute)}
 .card .ans{margin-top:12px;font-size:15px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
 .soon{opacity:.6}
+.concl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px)}
+.concl h2{font-size:clamp(22px,2.6vw,28px);line-height:1.35;margin:0 0 14px;text-wrap:balance}
+.concl .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0}
+.concl .two div{border-left:4px solid var(--line);padding:4px 0 4px 14px}
+.concl .two b{display:block;font-size:17px;margin-bottom:2px}
+.concl p,.concl li{font-size:15px}
+.concl ul{margin:8px 0 0;padding-left:1.2em}
+.concl table{border-collapse:collapse;font-size:14px;margin:6px 0}
+.concl td,.concl th{padding:4px 12px 4px 0;text-align:left;border-bottom:1px solid var(--line)}
+.concl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.concl small{color:var(--mute)}
 footer{font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -34,6 +45,25 @@ footer{font-size:13px;color:var(--mute)}
 <div class="dots"><i style="background:#f6f3ec"></i><i style="background:#141414"></i><i style="background:#d7262e"></i><i style="background:#2463c4"></i><i style="background:#2f9a44"></i><i style="background:#d9a51c"></i><i style="background:#b9bec5"></i></div>
 <h1>色の名前を持つ町を、地図で答え合わせする</h1>
 <p class="lead">赤坂、白金、黒川、緑ヶ丘、銀山。色の字を含む日本の地名は町丁目・大字だけで5,182か所あります。「色地名は高級住宅地が多い」という思いつきから始めて、地価・土・方位・鉱山・水の5つの観点で、地名の色が何を言い当てているのかを確かめていきます。</p>
+</div>
+<div class="band" style="padding-top:0">
+<section class="concl" id="ketsuron">
+<div style="font-size:13px;color:var(--mute);margin-bottom:4px">結論</div><h2><span style="display:inline-block">色地名が高級住宅地にややあるのは、</span><span style="display:inline-block">色のせいではなく、名前の付け方のせい</span></h2>
+<p>色の付いた地名には、性格のちがう2種類が混じっていました。高いか安いかを決めているのは、色ではなくこの種類のほうです。</p>
+<div class="two">
+<div style="border-color:#2f9a44"><b>付けた名前</b>緑ヶ丘、青葉台、緑町、紺屋町。人が選んで付けた名前で、都市に多く、地価は高め（緑 1.13倍、紺 1.35倍）。最初の思いつきの裏返し、「高級に見せたくて色を付けた」が半分当たっていました。</div>
+<div style="border-color:#3e342b"><b>見たままの名前</b>黒い土、白い浜、赤い沢。土地の見た目をそのまま呼んだ古い名前で、山や海辺に多く、地価は普通かやや安め（白・黒・赤・金 0.96〜0.99倍）。</div>
+</div>
+<ul>
+<li><b>地価</b>：東京23区では色地名が区内で約1.1倍高い。ただし高いのは赤羽・目白・目黒・銀座のような駅名の町で、白金や赤坂は港区の中では普通。全国では差なし（色あり1.026倍、色なし1.020倍）。</li>
+<li><b>見たままの名前は、本当に見たままだった</b>：黒の町は黒ボク土の上に1.2倍、黄は赤黄色土に2.8倍、白は砂や石灰の土に1.6倍、白は海岸から1km以内に1.3倍。</li>
+<li><b>思想の配置には従っていない</b>：四神の方角で当たったのは黒＝北だけ。青は西に、白は東に寄っていました。</li>
+<li><b>金は鉱山と関係がない</b>：金の地名は地質に偏りがなく、金属を扱う職人や「かね」の名前が多いと考えられます。銀は金銀の鉱床ができやすい新第三紀の火山岩に2.2倍あり、銀山温泉と同じ型が混じっています。</li>
+</ul>
+<p style="margin-top:14px"><b>都市に多く、山で疎らに見えるのは</b>、半分は見え方のせいです。地図01は地価の調査地点から遠い町（色地名の約4割）を最初は隠していて、都市は町丁目が細かいので点も密になります。地名全体に占める色地名の割合で比べると、都市と山奥の両端で高く、そのあいだの郊外や農村で低い形でした。</p>
+<table><tr><th>区分</th><th>色地名の割合</th></tr><tr><td>区</td><td class="n">5.1%</td></tr><tr><td>市</td><td class="n">4.3%</td></tr><tr><td>町</td><td class="n">3.8%</td></tr><tr><td>村</td><td class="n">2.9%</td></tr><tr><td>地価の調査地点から5km以上の奥地</td><td class="n">4.75%</td></tr></table>
+<p><small>都市の高さは付けた名前、奥地の高さは見たままの名前によるものと考えています。地名の由来は一つずつ確かめてはいません。</small></p>
+</section>
 </div>
 <div class="band" style="padding-top:0">
 <div class="grid" id="g"></div>
