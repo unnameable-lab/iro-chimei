@@ -24,9 +24,9 @@ window.IRO = (function () {
       }
       shown = [];
       for (const p of pts) { if (!filt(p)) continue; const [x,y] = P(p.lon,p.lat,r); if (x<-30||y<-30||x>r.width+30||y>r.height+30) continue; shown.push({p,x,y,rr:Math.max(1.6,(o.radius ? o.radius(p) : 3) * zf())}); }
-      if (o.line && view.s > 300) {
+      if (o.line && (o.lineAlways || view.s > 300)) {
         ctx.lineWidth = 1;
-        for (const s of shown) { const c = o.line(s.p); if (!c) continue; const [x,y] = P(c[0],c[1],r); ctx.strokeStyle = 'rgba(20,20,20,.35)'; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(s.x,s.y); ctx.stroke(); }
+        for (const s of shown) { const c = o.line(s.p); if (!c) continue; const [x,y] = P(c[0],c[1],r); ctx.strokeStyle = o.lineColor ? o.lineColor(s.p) : 'rgba(20,20,20,.35)'; ctx.lineWidth = o.lineWidth || 1; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(s.x,s.y); ctx.stroke(); }
       }
       shown.sort((a,b) => (o.dim && o.dim(b.p)) - (o.dim && o.dim(a.p)) || b.rr - a.rr);
       for (const s of shown) {
